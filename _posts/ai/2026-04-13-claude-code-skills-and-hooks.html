@@ -1,0 +1,239 @@
+---
+title: "[6단계] Claude Code Skills & Hooks — 나만의 자동화 완전 가이드"
+date: 2026-04-13 15:12:59 +0900
+last_modified_at: 2026-04-13 16:36:11 +0900
+categories: [AI, Claude Code]
+tags: ["claude code", "hooks", "skills", "자동화", "커스터마이징"]
+description: "Anthropic 공식 문서 기반 시리즈 Claude Code 마스터 가이드 6단계 · Skills & Hooks — 커스터마이징 자동화 나만의 슬래시 커맨드 + 이벤트 훅으로 팀 워크플로우 자동화 ① 완료 개요 ② 완료 설치 ③ 완료 기본 사용법 ④ 완료 베스트 프랙…"
+---
+
+<div class="tistory-legacy">
+<div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 12px; padding: 40px 32px; margin-bottom: 32px; text-align: center;">
+<div style="font-size: 13px; color: #a78bfa; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;">Anthropic 공식 문서 기반 시리즈</div>
+<div style="font-size: 28px; font-weight: 800; color: #ffffff; margin-bottom: 8px;">Claude Code 마스터 가이드</div>
+<div style="font-size: 16px; color: #94a3b8;">6단계 · Skills &amp; Hooks — 커스터마이징 자동화</div>
+<div style="margin-top: 20px; display: inline-block; background: rgba(167,139,250,0.2); border: 1px solid #a78bfa; border-radius: 20px; padding: 6px 20px; color: #c4b5fd; font-size: 13px;">나만의 슬래시 커맨드 + 이벤트 훅으로 팀 워크플로우 자동화</div>
+</div>
+
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: separate; border-spacing: 6px; margin-bottom: 32px;">
+<tbody>
+<tr>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">① 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">개요</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">② 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">설치</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">③ 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">기본 사용법</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">④ 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">베스트 프랙티스</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑤ 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">MCP</div>
+</td>
+<td style="background: #7c3aed; color: #fff; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑥ 현재</div>
+<div style="font-size: 11px; margin-top: 4px; opacity: 0.9;">Skills &amp; Hooks</div>
+</td>
+<td style="background: #1e293b; color: #64748b; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑦</div>
+<div style="font-size: 11px; margin-top: 4px;">CI/CD</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2 data-ke-size="size26">🗺️ Skills vs Hooks — 한눈에 비교</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
+<div style="flex: 1; min-width: 240px; background: linear-gradient(135deg, #1e3a5f, #0c1a3a); border-radius: 12px; padding: 20px; color: #fff;">
+<div style="font-size: 26px; margin-bottom: 8px;">📚</div>
+<div style="font-weight: bold; font-size: 17px; margin-bottom: 8px; color: #60a5fa;">Skills (커스텀 슬래시 커맨드)</div>
+<div style="font-size: 13px; color: #93c5fd; line-height: 1.7;">Markdown 파일로 작성하는 <b>커스텀 프롬프트 템플릿</b>.<br/><code>/commit</code>, <code>/review</code> 처럼 <b>팀 전체가 공유</b>할 수 있는 나만의 AI 워크플로우를 만들 수 있습니다.<br/><br/>위치: <code>.claude/skills/</code></div>
+</div>
+<div style="flex: 1; min-width: 240px; background: linear-gradient(135deg, #1a2a0a, #0a1a0a); border-radius: 12px; padding: 20px; color: #fff;">
+<div style="font-size: 26px; margin-bottom: 8px;">⚡</div>
+<div style="font-weight: bold; font-size: 17px; margin-bottom: 8px; color: #4ade80;">Hooks (이벤트 훅)</div>
+<div style="font-size: 13px; color: #86efac; line-height: 1.7;">Claude의 도구 실행 이벤트에 반응하는 <b>셸 스크립트</b>.<br/>"파일 수정 후 자동 포맷", "위험한 명령 차단", "작업 완료 시 슬랙 알림" 같은 자동화가 가능합니다.<br/><br/>위치: <code>~/.claude/settings.json</code></div>
+</div>
+</div>
+
+<h2 data-ke-size="size26">📚 Skills — 커스텀 슬래시 커맨드</h2>
+<div style="background: #e0f2fe; border-left: 4px solid #0284c7; border-radius: 8px; padding: 16px 20px; margin-bottom: 20px;"><b>Skills란?</b><br/><code>.claude/skills/</code> 디렉토리에 Markdown 파일로 만드는 나만의 슬래시 커맨드. 파일 이름이 곧 커맨드 이름이 됩니다.<br/>예: <code>.claude/skills/review.md</code> → <code>/review</code> 커맨드</div>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 13px; color: #e2e8f0; margin-bottom: 20px; white-space: pre-wrap;"><span style="color: #64748b;"># .claude/skills/review.md 예시</span> --- <span style="color: #93c5fd;">name</span>: review <span style="color: #93c5fd;">description</span>: 현재 변경사항 코드 리뷰 <span style="color: #93c5fd;">model</span>: claude-opus-4-6 --- 다음 기준으로 코드 리뷰를 작성해줘: 1. **버그 위험**: 잠재적인 런타임 에러나 로직 버그 2. **성능**: 불필요한 루프·쿼리·메모리 낭비 3. **보안**: SQL 인젝션, XSS, 인증 우회 가능성 4. **가독성**: 변수명이 명확한지, 주석이 필요한지 $ARGUMENTS가 있으면 해당 파일·함수에 집중해줘. 없으면 현재 git diff 기준으로 리뷰해줘. 마지막에 **종합 평점 (1-5점)** 을 달아줘.</div>
+<div style="background: #f0f9ff; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; font-size: 13px;"><b>사용 방법:</b><br/><code>/review</code> — 현재 diff 전체 리뷰<br/><code>/review src/auth.py</code> — 특정 파일만 리뷰 (<code>$ARGUMENTS</code>에 "src/auth.py"가 들어감)</div>
+<h3 data-ke-size="size23">📋 SKILL.md 프론트매터 필드</h3>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">필드</th>
+<th style="padding: 12px 16px; text-align: left;">필수</th>
+<th style="padding: 12px 16px; text-align: left;">설명</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>name</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #16a34a;">필수</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">슬래시 커맨드 이름 (파일명과 동일하게)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>description</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #16a34a;">필수</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>/</code> 입력 시 자동완성 목록에 표시되는 설명</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>model</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #94a3b8;">선택</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">이 스킬에서 사용할 모델 (기본: 현재 세션 모델)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>context</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; color: #94a3b8;">선택</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>fork</code>로 설정 시 독립된 컨텍스트에서 실행 (현재 대화 오염 방지)</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px;"><code>$ARGUMENTS</code></td>
+<td style="padding: 11px 16px; color: #94a3b8;">선택</td>
+<td style="padding: 11px 16px;">커맨드 뒤에 입력한 텍스트로 치환됨 (<code>/review src/auth.py</code> → "src/auth.py")</td>
+</tr>
+</tbody>
+</table>
+<h3 data-ke-size="size23">📂 Skills 디렉토리 구조</h3>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 13px; color: #e2e8f0; margin-bottom: 28px; white-space: pre-wrap;"><span style="color: #64748b;"># 프로젝트 스킬 (팀 공유, git에 포함)</span> .claude/ skills/ review.md <span style="color: #64748b;"># /review 커맨드</span> commit.md <span style="color: #64748b;"># /commit 커맨드</span> deploy.md <span style="color: #64748b;"># /deploy 커맨드</span> hotfix.md <span style="color: #64748b;"># /hotfix 커맨드</span> <span style="color: #64748b;"># 글로벌 스킬 (내 모든 프로젝트에서 사용)</span> ~/.claude/ skills/ translate.md <span style="color: #64748b;"># /translate 커맨드</span> explain.md <span style="color: #64748b;"># /explain 커맨드</span></div>
+
+<h2 data-ke-size="size26">⚡ Hooks — 이벤트 기반 자동화</h2>
+<div style="background: #f0fdf4; border: 2px solid #16a34a; border-radius: 10px; padding: 20px; margin-bottom: 20px;"><b>Hooks란?</b><br/><span style="color: #166534; line-height: 1.8;">Claude Code의 특정 이벤트(도구 실행 전·후, 세션 시작, 알림 등)에 셸 명령을 자동 실행하는 기능입니다. 공식 문서는 이를 <i>"Claude 동작에 결정론적 제어를 추가하는 방법"</i>으로 설명합니다.</span></div>
+<h3 data-ke-size="size23">🎯 훅 이벤트 종류</h3>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">이벤트</th>
+<th style="padding: 12px 16px; text-align: left;">발생 시점</th>
+<th style="padding: 12px 16px; text-align: left;">주요 용도</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #eff6ff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #1d4ed8;"><code>PreToolUse</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">도구 실행 <b>직전</b></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">위험한 명령 차단, 로깅, 승인 요청</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #059669;"><code>PostToolUse</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">도구 실행 <b>직후</b></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">자동 포맷, 린트 실행, 알림 발송</td>
+</tr>
+<tr style="background: #f5f3ff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #7c3aed;"><code>Notification</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">Claude가 입력 대기 시</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">macOS 알림, Slack 메시지, 소리 재생</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; font-weight: bold; color: #dc2626;"><code>Stop</code></td>
+<td style="padding: 11px 16px;">Claude 응답 완전 종료 시</td>
+<td style="padding: 11px 16px;">완료 리포트, 세션 요약, 정리 작업</td>
+</tr>
+</tbody>
+</table>
+<h3 data-ke-size="size23">⚙️ 훅 설정 방법 (settings.json)</h3>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 13px; color: #e2e8f0; margin-bottom: 20px; white-space: pre-wrap;"><span style="color: #64748b;">// ~/.claude/settings.json</span> { <span style="color: #93c5fd;">"hooks"</span>: { <span style="color: #93c5fd;">"PostToolUse"</span>: [ { <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">"Write|Edit|MultiEdit"</span>, <span style="color: #93c5fd;">"hooks"</span>: [ { <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"ruff format $CLAUDE_FILE_PATHS"</span> } ] } ] } }</div>
+<h3 data-ke-size="size23">💡 실전 훅 예시 모음</h3>
+
+<div style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 16px;">
+<div style="background: #1e3a1e; padding: 12px 16px; color: #4ade80; font-weight: bold; font-size: 14px;">① 파일 수정 후 자동 포맷 (Python)</div>
+<div style="background: #1e293b; padding: 14px 16px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap;">{ <span style="color: #93c5fd;">"hooks"</span>: { <span style="color: #93c5fd;">"PostToolUse"</span>: [{ <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">"Write|Edit"</span>, <span style="color: #93c5fd;">"hooks"</span>: [{ <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"ruff format $CLAUDE_FILE_PATHS &amp;&amp; ruff check --fix $CLAUDE_FILE_PATHS"</span> }] }] } }</div>
+</div>
+
+<div style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 16px;">
+<div style="background: #3a1e1e; padding: 12px 16px; color: #f87171; font-weight: bold; font-size: 14px;">② 위험한 파일 수정 차단</div>
+<div style="background: #1e293b; padding: 14px 16px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap;">{ <span style="color: #93c5fd;">"hooks"</span>: { <span style="color: #93c5fd;">"PreToolUse"</span>: [{ <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">"Write|Edit"</span>, <span style="color: #93c5fd;">"hooks"</span>: [{ <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"if echo \"$CLAUDE_FILE_PATHS\" | grep -q 'secrets\\|.env\\|credentials'; then echo 'BLOCKED'; exit 2; fi"</span> }] }] } }</div>
+<div style="background: #2d1515; padding: 10px 16px; font-size: 12px; color: #fca5a5;"><b>exit 2</b> = Claude에게 차단 신호 전달. Claude는 해당 도구 호출을 중단합니다.</div>
+</div>
+
+<div style="border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
+<div style="background: #2d1b4e; padding: 12px 16px; color: #c084fc; font-weight: bold; font-size: 14px;">③ 작업 완료 시 macOS 알림</div>
+<div style="background: #1e293b; padding: 14px 16px; font-family: monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap;">{ <span style="color: #93c5fd;">"hooks"</span>: { <span style="color: #93c5fd;">"Notification"</span>: [{ <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">""</span>, <span style="color: #93c5fd;">"hooks"</span>: [{ <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"osascript -e 'display notification \"Claude Code 작업 완료\" with title \"Claude Code\"'"</span> }] }] } }</div>
+</div>
+
+<h3 data-ke-size="size23">🎯 Matcher 문법 — 어떤 도구에 반응할지</h3>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 28px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">Matcher 값</th>
+<th style="padding: 12px 16px; text-align: left;">반응 대상</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>""</code> (빈 문자열)</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">모든 도구 호출</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>"Write"</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">파일 쓰기 도구만</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>"Write|Edit|MultiEdit"</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">파일 수정 관련 도구 (OR 조건)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>"Bash"</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">셸 명령 실행 도구만</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px;"><code>"mcp__github__*"</code></td>
+<td style="padding: 11px 16px;">GitHub MCP의 모든 도구</td>
+</tr>
+</tbody>
+</table>
+
+<h3 data-ke-size="size23">🌍 훅에서 사용 가능한 환경변수</h3>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 28px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">변수</th>
+<th style="padding: 12px 16px; text-align: left;">값</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>$CLAUDE_FILE_PATHS</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">영향받은 파일 경로 목록 (공백 구분)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>$CLAUDE_TOOL_NAME</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">실행된 도구 이름 (예: Write, Bash)</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>$CLAUDE_TOOL_INPUT</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">도구 입력값 (JSON)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px;"><code>$CLAUDE_SESSION_ID</code></td>
+<td style="padding: 11px 16px;">현재 세션 ID</td>
+</tr>
+</tbody>
+</table>
+
+<h2 data-ke-size="size26">🚀 종합 예시 — 팀 프로젝트 설정</h2>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 12px; color: #e2e8f0; margin-bottom: 28px; white-space: pre-wrap;"><span style="color: #64748b;"># 프로젝트 구조</span> my-project/ .claude/ CLAUDE.md <span style="color: #64748b;"># 프로젝트 지시서</span> settings.json <span style="color: #64748b;"># 팀 공유 훅 설정</span> skills/ review.md <span style="color: #64748b;"># /review 커맨드</span> commit.md <span style="color: #64748b;"># /commit 커맨드</span> test.md <span style="color: #64748b;"># /test 커맨드</span> <span style="color: #64748b;"># settings.json (팀 공유)</span> { <span style="color: #93c5fd;">"hooks"</span>: { <span style="color: #93c5fd;">"PostToolUse"</span>: [ { <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">"Write|Edit"</span>, <span style="color: #93c5fd;">"hooks"</span>: [{ <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"npm run lint --fix"</span> }] } ], <span style="color: #93c5fd;">"Notification"</span>: [ { <span style="color: #93c5fd;">"matcher"</span>: <span style="color: #86efac;">""</span>, <span style="color: #93c5fd;">"hooks"</span>: [{ <span style="color: #93c5fd;">"type"</span>: <span style="color: #86efac;">"prompt"</span>, <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"say 'Claude 작업 완료'"</span> }] } ] } }</div>
+
+<div style="background: linear-gradient(135deg, #1e1b4b 0%, #1e3a5f 100%); border-radius: 12px; padding: 24px 28px; margin-top: 8px;">
+<div style="font-weight: 800; font-size: 16px; color: #fff; margin-bottom: 16px;">📌 이 글의 핵심 정리</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">📚 Skills = <code>.claude/skills/*.md</code>로 만드는 팀 공유 슬래시 커맨드</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">⚡ Hooks = 도구 실행 전·후 자동으로 셸 스크립트 실행</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🎯 4가지 이벤트: PreToolUse · PostToolUse · Notification · Stop</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🚫 exit 2 반환 시 Claude가 해당 도구 실행 차단</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🔗 Matcher로 특정 도구에만 선택적으로 훅 적용 가능</div>
+</div>
+<div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); color: #94a3b8; font-size: 12px;">다음 편: <b>7단계 — GitHub Actions로 CI/CD 자동화</b></div>
+</div>
+</div>

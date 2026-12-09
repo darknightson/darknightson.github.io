@@ -1,0 +1,219 @@
+---
+title: "[5단계] Claude Code MCP — 외부 도구 연결 완전 가이드"
+date: 2026-04-13 15:12:50 +0900
+last_modified_at: 2026-04-13 16:35:40 +0900
+categories: [AI, Claude Code]
+tags: ["ai코딩", "claude code", "mcp", "model context protocol", "외부도구연동"]
+description: "Anthropic 공식 문서 기반 시리즈 Claude Code 마스터 가이드 5단계 · MCP — 외부 도구 연결 Slack · GitHub · DB · 브라우저를 Claude에 직접 연결 ① 완료 개요 ② 완료 설치 ③ 완료 기본 사용법 ④ 완료 베스트 프랙티스 ⑤…"
+---
+
+<div class="tistory-legacy">
+<div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: 12px; padding: 40px 32px; margin-bottom: 32px; text-align: center;">
+<div style="font-size: 13px; color: #a78bfa; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;">Anthropic 공식 문서 기반 시리즈</div>
+<div style="font-size: 28px; font-weight: 800; color: #ffffff; margin-bottom: 8px;">Claude Code 마스터 가이드</div>
+<div style="font-size: 16px; color: #94a3b8;">5단계 · MCP — 외부 도구 연결</div>
+<div style="margin-top: 20px; display: inline-block; background: rgba(167,139,250,0.2); border: 1px solid #a78bfa; border-radius: 20px; padding: 6px 20px; color: #c4b5fd; font-size: 13px;">Slack · GitHub · DB · 브라우저를 Claude에 직접 연결</div>
+</div>
+
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: separate; border-spacing: 6px; margin-bottom: 32px;">
+<tbody>
+<tr>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">① 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">개요</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">② 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">설치</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">③ 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">기본 사용법</div>
+</td>
+<td style="background: #f1f5f9; color: #94a3b8; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">④ 완료</div>
+<div style="font-size: 11px; margin-top: 4px;">베스트 프랙티스</div>
+</td>
+<td style="background: #7c3aed; color: #fff; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑤ 현재</div>
+<div style="font-size: 11px; margin-top: 4px; opacity: 0.9;">MCP</div>
+</td>
+<td style="background: #1e293b; color: #64748b; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑥</div>
+<div style="font-size: 11px; margin-top: 4px;">Skills &amp; Hooks</div>
+</td>
+<td style="background: #1e293b; color: #64748b; border-radius: 8px; padding: 12px 8px; text-align: center; width: 14%;">
+<div style="font-size: 15px; font-weight: 800;">⑦</div>
+<div style="font-size: 11px; margin-top: 4px;">CI/CD</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2 data-ke-size="size26">🔌 MCP(Model Context Protocol)란?</h2>
+<div style="background: #f5f3ff; border: 2px solid #7c3aed; border-radius: 10px; padding: 20px; margin-bottom: 20px;"><b>MCP = Claude와 외부 세계를 잇는 표준 프로토콜</b><br/><br/><span style="color: #5b21b6; line-height: 1.8;">Anthropic이 만든 오픈 표준으로, Claude Code가 외부 서비스의 <b>도구(tools)</b>와 <b>리소스(resources)</b>를 사용할 수 있게 해줍니다. 예를 들어 "Slack에 메시지 보내줘", "GitHub PR 열어줘", "DB에 쿼리 날려줘"가 가능해집니다.</span></div>
+
+<p data-ke-size="size16"> </p>
+
+<p data-ke-size="size16">Claude Code claude CLI</p>
+
+<p data-ke-size="size16">MCP Layer Model Context Protocol stdio | SSE | HTTP Tools · Resources · Prompts</p>
+
+<p data-ke-size="size16"> </p>
+
+<p data-ke-size="size16">GitHub Slack PostgreSQL Browser Filesystem Custom Server</p>
+
+<p data-ke-size="size16"> </p>
+
+<h2 data-ke-size="size26">🛠️ MCP 서버 추가하기</h2>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 14px; color: #e2e8f0; margin-bottom: 16px; white-space: pre-wrap;"><span style="color: #64748b;"># 기본 형식</span> <span style="color: #a3e635;">claude mcp add</span> &lt;이름&gt; &lt;실행명령&gt; [인자...] <span style="color: #64748b;"># npm 패키지 기반 MCP 서버 (가장 흔한 형태)</span> <span style="color: #a3e635;">claude mcp add</span> github npx @modelcontextprotocol/server-github <span style="color: #64748b;"># 환경변수 전달 (-e 플래그)</span> <span style="color: #a3e635;">claude mcp add</span> github \ -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx \ -- npx @modelcontextprotocol/server-github <span style="color: #64748b;"># Python 기반 MCP 서버</span> <span style="color: #a3e635;">claude mcp add</span> myserver python /path/to/server.py</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
+<div style="flex: 1; min-width: 160px; background: #f0f9ff; border: 1px solid #0284c7; border-radius: 8px; padding: 12px 14px;">
+<div style="font-size: 11px; color: #0369a1; font-weight: bold; margin-bottom: 6px;">목록 확인</div>
+<div style="font-family: monospace; font-size: 13px; color: #0284c7;"><code>claude mcp list</code></div>
+</div>
+<div style="flex: 1; min-width: 160px; background: #f0fdf4; border: 1px solid #16a34a; border-radius: 8px; padding: 12px 14px;">
+<div style="font-size: 11px; color: #166534; font-weight: bold; margin-bottom: 6px;">상태 확인</div>
+<div style="font-family: monospace; font-size: 13px; color: #16a34a;"><code>claude mcp get &lt;이름&gt;</code></div>
+</div>
+<div style="flex: 1; min-width: 160px; background: #fff5f5; border: 1px solid #ef4444; border-radius: 8px; padding: 12px 14px;">
+<div style="font-size: 11px; color: #991b1b; font-weight: bold; margin-bottom: 6px;">삭제</div>
+<div style="font-family: monospace; font-size: 13px; color: #ef4444;"><code>claude mcp remove &lt;이름&gt;</code></div>
+</div>
+<div style="flex: 1; min-width: 160px; background: #f5f3ff; border: 1px solid #7c3aed; border-radius: 8px; padding: 12px 14px;">
+<div style="font-size: 11px; color: #4c1d95; font-weight: bold; margin-bottom: 6px;">설정 파일 열기</div>
+<div style="font-family: monospace; font-size: 13px; color: #7c3aed;"><code>claude mcp edit</code></div>
+</div>
+</div>
+
+<h2 data-ke-size="size26">📂 MCP 설정 범위(Scope)</h2>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 28px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">범위</th>
+<th style="padding: 12px 16px; text-align: left;">플래그</th>
+<th style="padding: 12px 16px; text-align: left;">저장 위치</th>
+<th style="padding: 12px 16px; text-align: left;">적용 대상</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">로컬 (기본)</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>--scope local</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>.claude/settings.local.json</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">현재 프로젝트만 (git 제외, 개인용)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">프로젝트</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>--scope project</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;"><code>.claude/settings.json</code></td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">현재 프로젝트 팀 전체 (git 공유 가능)</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; font-weight: bold;">글로벌</td>
+<td style="padding: 11px 16px;"><code>--scope global</code></td>
+<td style="padding: 11px 16px;"><code>~/.claude/settings.json</code></td>
+<td style="padding: 11px 16px;">모든 프로젝트에서 사용</td>
+</tr>
+</tbody>
+</table>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 14px; color: #e2e8f0; margin-bottom: 28px;"><span style="color: #64748b;"># 글로벌 설정으로 추가 (모든 프로젝트에서 사용)</span><br/><span style="color: #a3e635;">claude mcp add</span> --scope global github \<br/>  -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx \<br/>  -- npx @modelcontextprotocol/server-github<br/><br/><span style="color: #64748b;"># 프로젝트 공유용 (팀원도 쓸 수 있게)</span><br/><span style="color: #a3e635;">claude mcp add</span> --scope project slack \<br/>  -- npx @modelcontextprotocol/server-slack</div>
+
+<h2 data-ke-size="size26">🌟 자주 쓰는 공식 MCP 서버</h2>
+<table data-ke-align="alignLeft" style="width: 100%; border-collapse: collapse; margin-bottom: 28px; border-radius: 10px; overflow: hidden;">
+<thead>
+<tr style="background: #1e1b4b; color: #fff;">
+<th style="padding: 12px 16px; text-align: left;">서비스</th>
+<th style="padding: 12px 16px; text-align: left;">패키지</th>
+<th style="padding: 12px 16px; text-align: left;">주요 기능</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">🐙 GitHub</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-github</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">이슈·PR 조회·생성, 코드 검색, 브랜치 관리</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">💬 Slack</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-slack</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">메시지 전송·읽기, 채널 목록, 스레드</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">🐘 PostgreSQL</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-postgres</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">DB 쿼리·스키마 조회 (읽기 전용)</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">🌐 Puppeteer</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-puppeteer</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">브라우저 자동화·스크린샷·웹 스크래핑</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">📁 Filesystem</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-filesystem</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">지정 디렉토리 파일 읽기/쓰기</td>
+</tr>
+<tr>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-weight: bold;">🔍 Brave Search</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-brave-search</td>
+<td style="padding: 11px 16px; border-bottom: 1px solid #e2e8f0;">웹 검색 (Brave Search API)</td>
+</tr>
+<tr style="background: #f8faff;">
+<td style="padding: 11px 16px; font-weight: bold;">📊 Google Drive</td>
+<td style="padding: 11px 16px; font-family: monospace; font-size: 12px;">@modelcontextprotocol/server-gdrive</td>
+<td style="padding: 11px 16px;">드라이브 파일 조회·검색</td>
+</tr>
+</tbody>
+</table>
+
+<h2 data-ke-size="size26">💡 실전 활용 예시</h2>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
+<div style="flex: 1; min-width: 280px; background: #f0f9ff; border: 1px solid #0284c7; border-radius: 10px; padding: 18px;">
+<div style="font-weight: bold; color: #0c4a6e; margin-bottom: 10px; font-size: 15px;">🐙 GitHub 연동 예시</div>
+<div style="font-family: monospace; font-size: 12px; background: #e0f2fe; border-radius: 6px; padding: 10px; margin-bottom: 10px; line-height: 1.7;">claude mcp add github \<br/>  -e GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx \<br/>  -- npx @modelcontextprotocol/server-github</div>
+<div style="font-size: 13px; color: #0369a1; line-height: 1.7;">연결 후:<br/>• "현재 열린 PR 목록 보여줘"<br/>• "이슈 #42에 댓글 달아줘"<br/>• "feature/auth 브랜치 만들어줘"</div>
+</div>
+<div style="flex: 1; min-width: 280px; background: #f0fdf4; border: 1px solid #16a34a; border-radius: 10px; padding: 18px;">
+<div style="font-weight: bold; color: #14532d; margin-bottom: 10px; font-size: 15px;">🐘 PostgreSQL 연동 예시</div>
+<div style="font-family: monospace; font-size: 12px; background: #dcfce7; border-radius: 6px; padding: 10px; margin-bottom: 10px; line-height: 1.7;">claude mcp add postgres \<br/>  -e DATABASE_URL=postgresql://... \<br/>  -- npx @modelcontextprotocol/server-postgres</div>
+<div style="font-size: 13px; color: #166534; line-height: 1.7;">연결 후:<br/>• "users 테이블 스키마 보여줘"<br/>• "최근 7일간 가입자 통계 뽑아줘"<br/>• "슬로우 쿼리 찾아줘"</div>
+</div>
+</div>
+
+<h2 data-ke-size="size26">⚙️ 설정 파일 직접 편집</h2>
+<div style="background: #f5f3ff; border-left: 4px solid #7c3aed; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;"><code>claude mcp add</code> 외에 <b>JSON 설정 파일을 직접 편집</b>할 수도 있습니다. 여러 서버를 한 번에 설정하거나 세밀한 옵션이 필요할 때 유용합니다.</div>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 13px; color: #e2e8f0; margin-bottom: 28px; white-space: pre-wrap;"><span style="color: #64748b;">// .claude/settings.json (프로젝트 범위)</span> { <span style="color: #93c5fd;">"mcpServers"</span>: { <span style="color: #93c5fd;">"github"</span>: { <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"npx"</span>, <span style="color: #93c5fd;">"args"</span>: [<span style="color: #86efac;">"@modelcontextprotocol/server-github"</span>], <span style="color: #93c5fd;">"env"</span>: { <span style="color: #93c5fd;">"GITHUB_PERSONAL_ACCESS_TOKEN"</span>: <span style="color: #86efac;">"${GITHUB_TOKEN}"</span> } }, <span style="color: #93c5fd;">"postgres"</span>: { <span style="color: #93c5fd;">"command"</span>: <span style="color: #86efac;">"npx"</span>, <span style="color: #93c5fd;">"args"</span>: [<span style="color: #86efac;">"@modelcontextprotocol/server-postgres"</span>], <span style="color: #93c5fd;">"env"</span>: { <span style="color: #93c5fd;">"DATABASE_URL"</span>: <span style="color: #86efac;">"${DATABASE_URL}"</span> } } } }</div>
+
+<h2 data-ke-size="size26">🌐 SSE 방식 — 원격 MCP 서버 연결</h2>
+<div style="background: #fef9c3; border-left: 4px solid #eab308; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;">stdio 방식(로컬 프로세스) 외에 <b>SSE(Server-Sent Events)</b>로 원격 서버에 연결할 수 있습니다. 팀 내 공유 MCP 서버나 클라우드 기반 도구에 적합합니다.</div>
+<div style="background: #1e293b; border-radius: 8px; padding: 16px 20px; font-family: monospace; font-size: 14px; color: #e2e8f0; margin-bottom: 28px;"><span style="color: #64748b;"># SSE 서버 추가</span><br/><span style="color: #a3e635;">claude mcp add</span> --transport sse myserver https://mcp.example.com/sse<br/><br/><span style="color: #64748b;"># 헤더(인증) 포함</span><br/><span style="color: #a3e635;">claude mcp add</span> --transport sse \<br/>  --header "Authorization: Bearer token123" \<br/>  myserver https://mcp.example.com/sse</div>
+
+<h2 data-ke-size="size26">🔒 보안 주의사항</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
+<div style="flex: 1; min-width: 220px; background: #fff5f5; border: 1px solid #fca5a5; border-radius: 10px; padding: 16px;">
+<div style="font-weight: bold; color: #991b1b; margin-bottom: 8px;">⚠️ API 키 관리</div>
+<div style="font-size: 13px; color: #7f1d1d; line-height: 1.7;">환경변수 <code>${VAR}</code> 문법을 쓰세요. 설정 파일에 키를 직접 하드코딩하면 git에 노출될 위험이 있습니다.</div>
+</div>
+<div style="flex: 1; min-width: 220px; background: #fff5f5; border: 1px solid #fca5a5; border-radius: 10px; padding: 16px;">
+<div style="font-weight: bold; color: #991b1b; margin-bottom: 8px;">⚠️ 신뢰할 수 없는 서버</div>
+<div style="font-size: 13px; color: #7f1d1d; line-height: 1.7;">출처 불명의 MCP 서버는 설치하지 마세요. 악의적인 서버가 Claude를 통해 시스템에 접근할 수 있습니다.</div>
+</div>
+<div style="flex: 1; min-width: 220px; background: #fff5f5; border: 1px solid #fca5a5; border-radius: 10px; padding: 16px;">
+<div style="font-weight: bold; color: #991b1b; margin-bottom: 8px;">⚠️ DB 접근 범위 제한</div>
+<div style="font-size: 13px; color: #7f1d1d; line-height: 1.7;">DB MCP는 읽기 전용 계정으로 연결하세요. 쓰기 권한은 꼭 필요한 경우에만, 신중하게 부여하세요.</div>
+</div>
+</div>
+
+<div style="background: linear-gradient(135deg, #1e1b4b 0%, #1e3a5f 100%); border-radius: 12px; padding: 24px 28px; margin-top: 8px;">
+<div style="font-weight: 800; font-size: 16px; color: #fff; margin-bottom: 16px;">📌 이 글의 핵심 정리</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🔌 MCP = Claude와 외부 서비스를 잇는 Anthropic 공식 표준</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🛠️ <code>claude mcp add 이름 npx 패키지</code>로 바로 추가</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">📂 로컬·프로젝트·글로벌 3단계 범위 설정 가능</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🌟 GitHub·Slack·PostgreSQL·Puppeteer 등 공식 서버 제공</div>
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #e2e8f0; font-size: 13px;">🔒 API 키는 반드시 환경변수 <code>${VAR}</code> 방식으로</div>
+</div>
+<div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); color: #94a3b8; font-size: 12px;">다음 편: <b>6단계 — Skills &amp; Hooks으로 Claude Code 커스터마이징</b></div>
+</div>
+</div>

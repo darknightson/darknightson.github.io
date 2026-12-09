@@ -1,0 +1,36 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 티스토리에서 디자인 그대로 옮긴 글: 다크 모드에서도 원래 색으로 보이게 한다 */
+.tistory-legacy {
+  background: #fff;
+  color: #333;
+  border-radius: 12px;
+  padding: 1.25rem;
+
+  h1, h2, h3, h4, h5, h6 {
+    color: inherit;
+  }
+
+  a {
+    color: #2563eb;
+  }
+
+  code {
+    color: inherit;
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
