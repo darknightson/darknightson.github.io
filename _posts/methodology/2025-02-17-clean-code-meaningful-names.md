@@ -3,7 +3,6 @@ title: "의미 있는 이름"
 date: 2025-02-17 11:06:48 +0900
 categories: [개발 방법론, 클린 코드]
 tags: ["클린 코드"]
-description: "클래스 이름과 객체 이름은 명사나 명사구가 적합하다. Customer, WikiPage, Account, AddressParser등이 좋다. Mnanger, Processor, Data, Info 등과 같은 단어는 피하고, 동사는 사용하지 않는다. 메서드 이름은 동사나…"
 ---
 
 ## 의도를 분명히 한다

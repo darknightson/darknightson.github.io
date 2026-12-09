@@ -4,7 +4,6 @@ date: 2025-06-21 10:25:59 +0900
 last_modified_at: 2025-07-19 20:44:06 +0900
 categories: [인프라, Docker]
 tags: ["docker"]
-description: "Docker Compose는 여러개의 컨테이너로 이루어진 어플리케이션 스택을 정의하고, 한 번에 시작/중지/관리할 수 있게 해주는 도구 입니다. 복잡한 멀티 컨테이너 환경을 간단한 설정 파일 하나로 관리할 수 있어 개발/테스트/배포 과정에서 큰 효율을 제공합니다. -…"
 media_subpath: /assets/img/posts/docker-compose/
 ---
 

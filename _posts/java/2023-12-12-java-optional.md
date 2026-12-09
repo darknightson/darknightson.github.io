@@ -3,7 +3,6 @@ title: "Java Optional"
 date: 2023-12-12 17:40:17 +0900
 categories: [Java, Stream & 함수형]
 tags: ["java", "optional"]
-description: "Java에서 Optional은 Java 8 부터 도입된 기능으로, 주로 값이 있을 수도 없을 수도 있는 상황에서 NullPointException을 방지하고 보다 명확한 코드를 작성하기 위해 사용됩니다. 위 value.toUpperCase() 코드에서 NullPoint…"
 ---
 
 Java에서 Optional은 Java 8 부터 도입된 기능으로, 주로 값이 있을 수도 없을 수도 있는 상황에서 NullPointException을 방지하고 보다 명확한 코드를 작성하기 위해 사용됩니다.

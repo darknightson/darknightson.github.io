@@ -4,7 +4,6 @@ date: 2026-04-13 13:32:14 +0900
 last_modified_at: 2026-04-13 13:36:42 +0900
 categories: [AI, Claude Code]
 tags: ["ai 개발도구", "anthropic", "claude code 설치", "claude 모델 비교", "claude 사용법"]
-description: "Mac·Windows 설치 방법, 첫 사용법, 그리고 Opus·Sonnet·Haiku 모델 차이까지 — Claude Code를 시작하는 데 필요한 모든 것을 한 글에 담았습니다. - Claude Code를 처음 설치하려는 분 - Mac과 Windows 중 설치 방법이…"
 ---
 
 ## 📌 한 줄 요약

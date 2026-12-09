@@ -4,7 +4,6 @@ date: 2024-01-10 17:18:19 +0900
 last_modified_at: 2024-01-10 19:07:41 +0900
 categories: [개발 도구, IntelliJ]
 tags: ["gitignore"]
-description: "프로젝트 소스 github에 commit push 할 경우 저장소에 .class 와 같은 파일들을 제외하고 저정소로 올리고 싶은 경우 사용하게 됩니다. 쉽게 말해, gitignore에 설정된 항목은 제외하고 올리는 경우 입니다. IntelliJ IDEA -\\ Setti…"
 media_subpath: /assets/img/posts/intellij-gitignore/
 ---
 

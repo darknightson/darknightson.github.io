@@ -4,7 +4,6 @@ date: 2024-01-03 16:18:07 +0900
 last_modified_at: 2024-01-03 23:32:01 +0900
 categories: [개발 방법론, 테스트]
 tags: ["junit", "tdd", "테스트"]
-description: "JUnit는 테스트 프레임워크 입니다. 테스트 주도 개발(TDD) 및 행동 주도 개발(BDD) 접근 방식에 맞춰 개발된 소프트웨어의 작은 부분(유닛)을 테스트하기 위해 사용됩니다. - 단위 테스트 : JUnit은 개별 클래스와 메서드에 대한 단위 테스트를 작성하고 실행…"
 media_subpath: /assets/img/posts/junit-basics/
 ---
 

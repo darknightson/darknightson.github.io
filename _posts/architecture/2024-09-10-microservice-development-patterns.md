@@ -4,7 +4,6 @@ date: 2024-09-10 11:07:55 +0900
 last_modified_at: 2024-10-07 11:35:08 +0900
 categories: [아키텍처, 마이크로서비스]
 tags: ["마이크로서비스"]
-description: "핵심 마이크로서비스 개발 패턴은 마이크로서비스 구축에 대한 기본 사항을 다룬다. 아래는 마이크로서비스를 구축하면서 고려해야 할 중요 항목이다. 마이크로서비스를 설계할 때 고려사항 - 서비스 세분화 : 비즈니스 도메인을 마이크로서비스로 분해하여 각 서비스가 적정 수준의…"
 media_subpath: /assets/img/posts/microservice-development-patterns/
 ---
 

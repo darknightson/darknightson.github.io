@@ -4,7 +4,6 @@ date: 2024-07-17 14:24:12 +0900
 last_modified_at: 2024-07-22 14:38:47 +0900
 categories: [개발 방법론, 테스트]
 tags: ["테스트 대역"]
-description: "Dummy(더미)는 테스트 대역 중에서도 가장 간단하고 뚜렷한 목적을 지닌 대역입니다. Dummy의 역할은 아무런 동작을 하지 않는 것입니다. Dummy 객체는 오롯이 코드가 정상적으로 돌아가게 하기 위한 역할만 합니다. 그리고 특정 행동이 일어나지 않게 만드는데 사용…"
 media_subpath: /assets/img/posts/test-doubles/
 ---
 

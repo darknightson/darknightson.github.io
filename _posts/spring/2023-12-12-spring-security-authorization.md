@@ -3,7 +3,6 @@ title: "인가"
 date: 2023-12-12 17:55:53 +0900
 categories: [Spring, Spring Security]
 tags: ["java", "spring security"]
-description: "스프링 시큐리티는 인증(authentication) 인가(authorization)를 위한 프레임워크로, 웹 보안을 담당합니다. 인가란 이미 인증된 사용자에게 특정 리소스에 대한 접근 권한을 부여하거나 제한하는 과정 입니다. 아래 소스 코드에서 처럼 특정 리소스에 대한…"
 media_subpath: /assets/img/posts/spring-security-authorization/
 ---
 

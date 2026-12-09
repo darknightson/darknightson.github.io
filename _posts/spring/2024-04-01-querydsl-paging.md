@@ -3,7 +3,6 @@ title: "QueryDsl 페이징 처리"
 date: 2024-04-01 12:01:42 +0900
 categories: [Spring, QueryDSL]
 tags: ["querydsl 페이징"]
-description: "이번 포스팅에서는 Springboot + Querydsl을 활용한 pageing 처리를 어떻게 하는지 살펴보겠습니다. 조회 조건과 페이징 요청을 담은 객체를 설정합니다. 이때, 페이징 속성은 공통을 사용하기 위해 상속을 받습니다. PageRequestDto 클래스는 페…"
 ---
 
 이번 포스팅에서는 Springboot + Querydsl을 활용한 pageing 처리를 어떻게 하는지 살펴보겠습니다.

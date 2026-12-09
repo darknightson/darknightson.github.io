@@ -3,7 +3,6 @@ title: "Redis 리더보드 만들기"
 date: 2023-12-11 22:59:46 +0900
 categories: [데이터베이스, Redis]
 tags: ["redis"]
-description: "빠른 업데이트 / 빠른 조회가 필요 - 점수 생성 / 업데이트 -\\ ex : setScore(userId, score) - 상위 랭크 조회 (범위 기반 조회) -\\ ex : getRange(1~10) - 특정 대상 순위 조회 (값 기반 조회) -\\ ex : getRan…"
 ---
 
 ## 리더보드의 동작 API

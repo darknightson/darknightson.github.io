@@ -4,7 +4,6 @@ date: 2024-01-10 19:06:41 +0900
 last_modified_at: 2024-04-17 15:34:08 +0900
 categories: [Java, Effective Java]
 tags: ["effective java", "java", "의존성"]
-description: "해당 원칙은 의존성 주입(Dependency Injection, DI) 의 중요성에 대해서 강조하고 있습니다. 의존 객체 주입은 클래스가 자신의 의존성을 직접 생성하지 않고 외부에서 제공 받는 방식입니다. - 유연성과 재사용성 : 의존 객체 주입을 사용하면, 클래스가…"
 ---
 
 해당 원칙은 의존성 주입(Dependency Injection, DI) 의 중요성에 대해서 강조하고 있습니다. 의존 객체 주입은 클래스가 자신의 의존성을 직접 생성하지 않고 외부에서 제공 받는 방식입니다.

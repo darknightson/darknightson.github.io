@@ -3,7 +3,6 @@ title: "IntelliJ JVM Heap 메모리 사이즈 변경"
 date: 2024-03-08 18:08:43 +0900
 categories: [개발 도구, IntelliJ]
 tags: ["intellij vm heap"]
-description: "프로젝트를 진행하다 보면 메모리 사이즈를 변경할 경우가 생깁니다. IntelliJ 에서는 JVM 옵션을 통해 IDE 자체의 힙 메모리 크기를 조정할 수 있으며, 이를 통해 IDE의 반응속도를 개선하고, 메모리 관련 오류를 방지할 수 있습니다. IntelliJ에서 직접…"
 media_subpath: /assets/img/posts/intellij-jvm-heap-size/
 ---
 

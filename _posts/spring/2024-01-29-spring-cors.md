@@ -3,7 +3,6 @@ title: "CORS 이해와 설정"
 date: 2024-01-29 22:04:24 +0900
 categories: [Spring, Spring Boot]
 tags: ["cors", "cors 설정", "preflight request"]
-description: "Cors(교차 출처 자원공유, Cross-Origin Resource Sharing)는 웹 브라우저의 보안 정책으로 인해 동인한 출처(same-origin)에서만 데이터 접근할 수 있는 제약을 완화하는 메커니즘 입니다. 웹 페이지에서 다른 출처의 리소스에 안전하게 접근…"
 media_subpath: /assets/img/posts/spring-cors/
 ---
 

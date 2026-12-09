@@ -3,7 +3,6 @@ title: "자바 메모리 구조"
 date: 2023-12-13 22:47:24 +0900
 categories: [Java, Java 기초]
 tags: ["java", "java stack영역", "jvm", "jvm 메모리 구조", "자바 메소드영역", "자바 힙영역"]
-description: "자바의 메모리 구조는 프로그램의 실행 동안 사용되는 다양한 종류의 데이터를 저장하고 관리하는 방식을 정의하며, 메서드 영역, 스택 영역, 힙 영역 3개로 나눌 수 있다. JVM 메모리 구조 - 클래스 수준의 정보 ( 클래스 구조, 메소드 코드, 상수, 정적 변수 등)…"
 media_subpath: /assets/img/posts/java-memory-structure/
 ---
 

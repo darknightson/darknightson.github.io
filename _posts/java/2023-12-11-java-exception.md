@@ -3,7 +3,6 @@ title: "예외"
 date: 2023-12-11 23:09:39 +0900
 categories: [Java, Java 기초]
 tags: ["checkedexception", "exception", "java", "uncheckedexception"]
-description: "자바에서 예외는 크게 두가지 유형으로 구분 됩니다. CheckedException, UnCheckedException 입니다. 이 두가지 차이점은 CheckedException 의 경우 컴파일 할 때 예외에 대한 처리를 강제하고, UnCheckedException은 예…"
 media_subpath: /assets/img/posts/java-exception/
 ---
 

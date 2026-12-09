@@ -3,7 +3,6 @@ title: "분산 환경에서 세션 스토어 만들기"
 date: 2023-12-11 22:57:51 +0900
 categories: [데이터베이스, Redis]
 tags: ["httpsession", "redis", "session store", "분산환경 세션 스토어", "세션클러스터링", "java"]
-description: "세션은 사용자가 웹 브라우저를 통해 웹 서버에 접속한 시점부터 브라우저를 종료하여 연결을 끊을 때 까지의 일련의 과정을 의미합니다. 세션을 통해 웹 서버는 각각의 사용자 정보를 일정 시간 동안 유지할 수 있습니다. - 네트워크 상에서 두 개 이상의 통신 장치간에 유지되…"
 media_subpath: /assets/img/posts/redis-session-store/
 ---
 

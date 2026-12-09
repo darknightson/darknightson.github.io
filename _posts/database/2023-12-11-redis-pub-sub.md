@@ -3,7 +3,6 @@ title: "Pub&Sub"
 date: 2023-12-11 23:00:39 +0900
 categories: [데이터베이스, Redis]
 tags: ["pub sub", "redis"]
-description: "- 메시징 모델중의 하나로 발행과 구독 으로 개념화한 형태 - 발행자와 구독자는 서로에 대한 정보 없이 특정 주제(토픽, 채널)를 매개로 송수신 Pub&Sub ( 발생과 구독 ) - 비동기 : 통신의 비동기 처리 - 낮은 결합도 : 송신자와 수신자가 직접 의존하지 않고…"
 media_subpath: /assets/img/posts/redis-pub-sub/
 ---
 

@@ -4,7 +4,6 @@ date: 2026-04-13 13:28:26 +0900
 last_modified_at: 2026-04-13 13:29:17 +0900
 categories: [AI, Claude Code]
 tags: ["ai 개발도구", "anthropic", "claude code", "슬래시 명령어", "클로드 코드 명령어"]
-description: "Claude Code에서 쓸 수 있는 슬래시 명령어·단축키·CLI 옵션을 Anthropic 공식 문서 기준으로 한눈에 정리했습니다. - Claude Code를 처음 써보는 분 - \"슬래시(/) 명령어가 이렇게 많은데 뭘 써야 하지?\" 싶은 분 - 터미널에서 claude…"
 ---
 
 ## 📌 한 줄 요약

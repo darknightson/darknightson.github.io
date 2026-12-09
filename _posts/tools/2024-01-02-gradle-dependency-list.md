@@ -3,7 +3,6 @@ title: "의존성 리스트 확인하기"
 date: 2024-01-02 18:56:20 +0900
 categories: [개발 도구, Gradle]
 tags: ["gradlew 의존성", "spring 의존성 확인"]
-description: "프로젝트 폴더로 이동한 뒤 ./gradlew dependencies --configuration compileClasspath 만약 프로젝트가 include 되어 있다면 ( gradle multi project 형태 ) ./gradlew :common:dependenc…"
 ---
 
 **프로젝트 폴더로 이동한 뒤**

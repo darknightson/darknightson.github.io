@@ -3,7 +3,6 @@ title: "캡슐화"
 date: 2023-12-11 23:07:37 +0900
 categories: [Java, Java 기초]
 tags: ["java"]
-description: "지난 시간에 이어 아래 코드를 확인해 보도록 하겠습니다. 아래 코드에서 CalculateCommnad는 CalculateType, num1, num2 를 가지고 있습니다. 만약 해당 필드가 삭제가 된다면 getter 메서드도 함께 제거 되어야 하며 Client 코드 및…"
 media_subpath: /assets/img/posts/encapsulation/
 ---
 

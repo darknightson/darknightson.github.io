@@ -3,7 +3,6 @@ title: "Stream & Optional & Parallel Stream"
 date: 2023-12-12 18:05:18 +0900
 categories: [Java, Stream & 함수형]
 tags: ["java", "optional", "parallel stream", "stream", "병렬스트림"]
-description: "아래 코드는 특정 숫자를 비교하여 출력및 예외를 던지는 코드입니다. 1234를 비교 하기때문에 RuntimeException이 발생하게 됩니다. 위 코드와 비교해서 어떤 코드가 더 가독성이 좋은지 확인 해봅시다. 좀더 구체적인 예제 Stream API는 for문 보다…"
 ---
 
 아래 코드는 특정 숫자를 비교하여 출력및 예외를 던지는 코드입니다.

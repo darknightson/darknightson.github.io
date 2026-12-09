@@ -3,7 +3,6 @@ title: "QueryDsl 조인"
 date: 2024-03-20 17:41:29 +0900
 categories: [Spring, QueryDSL]
 tags: ["querydsl join"]
-description: "QueryDsl 에서도 JPQL과 유사하게 다양한 종류의 조인을 지원합니다. 주로 사용되는 조인 유형에는 JPQL과 마찬가지로 내부 조인, 외부 조인, 세타 조인, 크로그 조인이 있습니다. 내부 조인은 두 테이블에서 조건이 일치하는 행만 반환합니다. 아래 코드는 mem…"
 media_subpath: /assets/img/posts/querydsl-join/
 ---
 

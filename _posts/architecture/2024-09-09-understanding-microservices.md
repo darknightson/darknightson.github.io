@@ -4,7 +4,6 @@ date: 2024-09-09 11:48:10 +0900
 last_modified_at: 2024-10-07 10:29:11 +0900
 categories: [아키텍처, 마이크로서비스]
 tags: ["마이크로서비스"]
-description: "중소 규모의 많은 웹 애플리케이션은 모놀리스 아키텍처 형태로 구축된다. 모놀리스 아키텍처에서 애플리케이션은 배포 가능한 하나의 산출물로 생성된다. 모든 UI, 비즈니스 및 데이터베이스 액세스 로직은 함께 고유한 애플리케이션으로 패키징되어 애플리케이션 서버에 배포된다.…"
 media_subpath: /assets/img/posts/understanding-microservices/
 ---
 

@@ -3,7 +3,6 @@ title: "인증 FormLogin"
 date: 2023-12-12 17:53:36 +0900
 categories: [Spring, Spring Security]
 tags: ["formlogin", "java", "spring boot", "spring security", "인증"]
-description: "SpringSecurity에는 세부적인 보안 기능을 설정할 수 있는 API를 제공합니다. 스프링 시큐리티의 인증 플로우 AuthenticationManager AuthenticationProvider 이 부부은 유저의 정보를 db에서 조회해 옵니다. 차후에는 권한 부분…"
 media_subpath: /assets/img/posts/spring-security-form-login/
 ---
 

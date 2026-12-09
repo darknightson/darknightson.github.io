@@ -3,7 +3,6 @@ title: "자원을 직접 명시하지 말고 의존 객체 주입을 사용하�
 date: 2024-04-17 15:44:55 +0900
 categories: [Java, Effective Java]
 tags: ["effective java"]
-description: "Effective Java 에서 언급하는 Supplier\\<T\\ 인터페이스는 자바에서 팩토리 메서드 패턴의 일반적인 구현을 제공하는 좋은 예입니다. Supplier\\<T\\ 인터페이스는 자바 8에서 도입된 java.util.function 패키지의 일부로, 입력 없이 특…"
 ---
 
 Effective Java 에서 언급하는 Supplier\<T\> 인터페이스는 자바에서 팩토리 메서드 패턴의 일반적인 구현을 제공하는 좋은 예입니다.

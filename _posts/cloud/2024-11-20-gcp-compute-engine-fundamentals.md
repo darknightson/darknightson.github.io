@@ -4,7 +4,6 @@ date: 2024-11-20 18:03:26 +0900
 last_modified_at: 2024-11-22 17:43:39 +0900
 categories: [클라우드, GCP]
 tags: ["gcp computer engine", "gcp vm 인스턴스 생성", "gcp 기초"]
-description: "Google Computer Engine(GCE)는 클라우드에서 가상 머신(VM)을 실행하고 관리하기 위한 GCP의 핵심 서비스 입니다. 물리적 서버 대신 가상 서버를 사용할 수 이쓴ㄴ 유연성과 확장성을 제공합니다. - 가상머신 인스턴스 생성 및 관리 - 사용자는 CP…"
 media_subpath: /assets/img/posts/gcp-compute-engine-fundamentals/
 ---
 

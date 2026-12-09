@@ -4,7 +4,6 @@ date: 2023-10-12 23:45:56 +0900
 last_modified_at: 2023-12-12 18:06:17 +0900
 categories: [데이터베이스, DB 기본]
 tags: ["connection pool"]
-description: "커넥션 풀은 데이터베이스와의 연결을 미리 여러 개 생성해두고, 필요할 때마다 이 연결들을 재사용하는 기술입니다. 이는 매번 연결을 새로 생성하고 종료하는 것보다 훨씬 효율적이며, 시스템 성능과 자원 사용률을 크게 향상시킬 수 있습니다. 작동 방식 1\\. 초기화 : 시스…"
 media_subpath: /assets/img/posts/application-and-db-connection-pool/
 ---
 

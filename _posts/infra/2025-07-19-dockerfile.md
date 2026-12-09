@@ -4,7 +4,6 @@ date: 2025-07-19 20:50:39 +0900
 last_modified_at: 2025-07-19 20:59:33 +0900
 categories: [인프라, Docker]
 tags: ["docker"]
-description: "- Dockerfile은 애플리케이션과 실행 환경을 정의하고, 이를 바탕으로 도커 이미지를 생성(build) 하기 위한 스크립트 파일입니다. - 빌드(build)란 소스 코드와 설정 파일을 기반으로 실행 가능한 이미지(컨테이너 스냅샷)를 생성하는 과정으로, Docker…"
 media_subpath: /assets/img/posts/dockerfile/
 ---
 

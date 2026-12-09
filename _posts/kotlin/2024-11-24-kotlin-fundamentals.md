@@ -4,7 +4,6 @@ date: 2024-11-24 01:06:51 +0900
 last_modified_at: 2024-11-27 18:11:14 +0900
 categories: [Kotlin]
 tags: ["kotlin"]
-description: "- 모든 변수는 var / val 을 붙여 주어야 한다. - var : 변경 가능하다. - val : 변경 불가능하다 (read-only) - 타입을 명시적으로 작성하지 않아도 타입이 추론된다. - Primitive TYpe과 Reference Type을 구분하지 않아…"
 ---
 
 ## 코틀린에서 변수를 다루는 방법

@@ -4,7 +4,6 @@ date: 2023-12-15 18:56:56 +0900
 last_modified_at: 2023-12-18 17:57:14 +0900
 categories: [Java, Java 기초]
 tags: ["instanceof", "다운캐스팅", "업캐스팅", "캐스팅"]
-description: "자바에서 캐스팅(casting)은 한 타입의 객체 참조를 다른 타입의 객체 참조로 변환하는 과정을 말합니다. 특히 객체지향 프로그래밍에서 상속 관계에 있는 클래스들 사이에서 이루어지는 캐스팅은 중요한 개념입니다. 캐스팅은 크게 업 캐스팅(upcasting), 다운 캐스…"
 media_subpath: /assets/img/posts/java-casting/
 ---
 

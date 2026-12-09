@@ -4,7 +4,6 @@ date: 2024-10-10 17:43:48 +0900
 last_modified_at: 2024-10-14 21:26:51 +0900
 categories: [아키텍처, 마이크로서비스]
 tags: ["12팩터 앱", "마이크로서비스"]
-description: "클라우드 네이티브 마이크로서비스를 만드는 어려움을 대처하고자 12 팩터 앱(twelve-factor app)이라는 헤로쿠(Heroku)의 모범 사례 지침을 확인한다. 12 팩터 앱을 사용하여 고품질의 클라우드 네이티브 애플리케이션을 구축할 수 있다. 이 방법 이론은 분…"
 media_subpath: /assets/img/posts/twelve-factor-app/
 ---
 

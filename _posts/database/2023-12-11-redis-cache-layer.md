@@ -3,7 +3,6 @@ title: "서비스 속도를 높이는 캐시 레이어"
 date: 2023-12-11 22:58:54 +0900
 categories: [데이터베이스, Redis]
 tags: ["redis"]
-description: "- Cache : 성능 향상을 위해 값을 복사해놓은 임시 기억 장치 - Cache에 복사본을 저장해 놓고 읽음으로서 속도가 느린 장치로의 접근 횟수를 줄임 - Cache의 데이터는 원본이 아니며 언제든 사라질 수 있음 - 캐시 적중 (Cache Hit) : 캐시에 접근…"
 media_subpath: /assets/img/posts/redis-cache-layer/
 ---
 

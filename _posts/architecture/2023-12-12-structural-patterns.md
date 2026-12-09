@@ -3,7 +3,6 @@ title: "구조 패턴"
 date: 2023-12-12 17:48:44 +0900
 categories: [아키텍처, 디자인 패턴]
 tags: ["adapter", "facade", "java", "proxy", "spring aop", "어댑터패턴"]
-description: "Adapter 패턴은 구조적 디자인 패턴 중 하나로, 서로 다른 두 인터페이스간에 호환성을 제공하는 패턴입니다. 어댑터 패턴을 사용하면 기존 코드를 수정하지 않고 새로운 코드와 함께 작동하도록할 수 있습니다. 예를 들어, 기존에 사용하던 라이브러리를 사용하는데 있어,…"
 media_subpath: /assets/img/posts/structural-patterns/
 ---
 

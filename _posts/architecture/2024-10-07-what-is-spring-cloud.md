@@ -4,7 +4,6 @@ date: 2024-10-07 11:54:15 +0900
 last_modified_at: 2024-10-10 14:17:13 +0900
 categories: [아키텍처, 마이크로서비스]
 tags: ["spring cloud", "spring microservice"]
-description: "스프링은 시장에서 검증된 수많은 오픈 소스 프로젝트를 모아 통칭 스프링 클라우드(Spring Cloud)라는 스프링 하위 프로젝트로 통합했다. 스프링 클라우드는 VMWare, 하시코프(HashiCorp), 넷플릭스 등 오픈 소스 회사의 제픔을 전달 패턴으로 모아 놓은…"
 media_subpath: /assets/img/posts/what-is-spring-cloud/
 ---
 

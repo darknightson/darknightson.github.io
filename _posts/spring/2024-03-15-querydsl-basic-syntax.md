@@ -4,7 +4,6 @@ date: 2024-03-15 15:57:20 +0900
 last_modified_at: 2024-03-20 23:39:45 +0900
 categories: [Spring, QueryDSL]
 tags: ["querydsl 결과 조회", "querydsl 연산자"]
-description: "QueryDsl은 SQL 쿼리를 코드 레벨에서 안전하고 직관적으로 작성할 수 있어, 개발자들 사이에서 인기가 높습니다. 요즘은 Springboot + Spring Data JPA + Querydsl은 기본으로 프로젝트를 진행할 정도죠. 아래는 다양한 QueryDsl 문…"
 media_subpath: /assets/img/posts/querydsl-basic-syntax/
 ---
 

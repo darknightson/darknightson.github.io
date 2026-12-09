@@ -4,7 +4,6 @@ date: 2025-06-18 17:25:17 +0900
 last_modified_at: 2025-06-19 07:04:22 +0900
 categories: [인프라, CI/CD]
 tags: ["ci/cd"]
-description: "이번 글에서는 프로젝트를 Docker + GitHub Actions + Self-Hosted Runner + SSH 조합으로 자동 배포하는 과정을 단계별로 정리했습니다. - 개발환경은 GCP에 두대의 VM 서버를 준비하여 작업을 진행하였습니다. - Actions Run…"
 media_subpath: /assets/img/posts/auto-deploy-pipeline-docker-github-actions/
 render_with_liquid: false
 ---

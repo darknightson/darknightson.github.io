@@ -3,7 +3,6 @@ title: "Redis 설치 및 문법"
 date: 2023-12-11 22:56:37 +0900
 categories: [데이터베이스, Redis]
 tags: ["redis"]
-description: "- 소스와 바이너리 형태로 제공됨 - 주로 Linux에 설치해서 사용 - 소스 빌더, 바이너리 다운로드, 패키지 관리자 등 다양한 방법으로 설치 가능 - 리눅스 설치 - wget <https://download.redis.io/releases/redis-6.2.4.ta…"
 media_subpath: /assets/img/posts/redis-install-and-commands/
 ---
 

@@ -4,7 +4,6 @@ date: 2023-12-12 17:43:21 +0900
 last_modified_at: 2024-01-04 16:31:34 +0900
 categories: [아키텍처, 객체지향 설계]
 tags: ["dependency", "di", "dip", "java", "의존성"]
-description: "하나의 클래스가 다른 클래스의 기능에 의존할때의 관계를 나타냅니다. 이러한 의존관계는 코드의 유연성, 확정성 및 유지 보수성에 큰 영향을 미칩니다. 1\\. 의존관계의 표현 - 소스 코드에서 new 키워드로 객체를 생성하는 것 ( 인스턴스 생성 ) - 다른 클래스의 래퍼…"
 media_subpath: /assets/img/posts/dependency/
 ---
 

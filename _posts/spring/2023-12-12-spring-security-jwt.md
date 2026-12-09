@@ -4,7 +4,6 @@ date: 2023-12-12 17:57:00 +0900
 last_modified_at: 2024-02-15 15:46:56 +0900
 categories: [Spring, Spring Security]
 tags: ["spring security"]
-description: "JSOIN Web Token(JWT) 은 인터넷 표준 (RFC 7519)으로, 두 개체 간에 정보를 JSON 객체로 안전하게 전송하기 위한 컴팩트하고 자가 정보가 포함된 방식입니다. 이 정보는 디지털 서명이 되어 있으므로 신뢰할 수 있습니다. JWT는 비밀 (HMAC…"
 media_subpath: /assets/img/posts/spring-security-jwt/
 ---
 

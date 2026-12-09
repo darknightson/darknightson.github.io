@@ -3,7 +3,6 @@ title: "RDBMS & NoSQL & Redis"
 date: 2023-12-11 22:55:17 +0900
 categories: [데이터베이스, Redis]
 tags: ["redis"]
-description: "관계형 DB ( RDB, Relational Database ) 는 데이터를 테이블 형태로 저장하고 관리하는 데이터베이스 시스템 입니다. 이 테이블은 서로 관계르 맺고 있어, 여러 테이블 간의 연결을 통해 복잡한 질의와 연산을 수행할 수 있습니다. - 관계 ( Rela…"
 media_subpath: /assets/img/posts/rdbms-nosql-redis/
 ---
 

@@ -4,7 +4,6 @@ date: 2024-02-22 11:34:04 +0900
 last_modified_at: 2024-02-22 11:35:34 +0900
 categories: [개발 도구, IntelliJ]
 tags: ["intellij", "인텔리제이 콘솔"]
-description: "콘솔창에 로그가 너무 많이 쌓이는 경우 로그가 짤리는 현상이 있습니다. 이를 해결하기 위해서 로그의 콘솔 출력 사이즈를 변경합니다. IntelliJ -\\ Settings -\\ Editor -\\ console 메뉴를 클릭합니다. console - Console comma…"
 media_subpath: /assets/img/posts/intellij-console-log-buffer/
 ---
 

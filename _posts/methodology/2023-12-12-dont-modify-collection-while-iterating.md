@@ -3,7 +3,6 @@ title: "순회 하면서 컬렉션 수정하지 않기"
 date: 2023-12-12 17:59:14 +0900
 categories: [개발 방법론, 클린 코드]
 tags: ["for", "foreach", "java"]
-description: "아래 소스를 보면 Contaminated가 포함 되면 컬렉션에서 제거하는 로직이다. 만약 아래처럼 remove를 통해 삭제하면 어떻게 될까? 이렇게 실행하면 List 인터페이스의 표준 구현이나 Set이나 Queue 같은 Collection 인터페이스의 구현은 Concu…"
 ---
 
 ## 순회하면 컬렉션 수정하지 않기

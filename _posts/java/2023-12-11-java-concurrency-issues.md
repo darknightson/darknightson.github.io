@@ -3,7 +3,6 @@ title: "동시성 이슈"
 date: 2023-12-11 23:02:27 +0900
 categories: [Java, Java 기초]
 tags: ["java", "jpa", "spring boot", "synchronized", "동시성"]
-description: "동시성 이슈는 여러 스레드나 프로세스가 동시에 실행될 때 발생하는 문제입니다. 이러한 문제는 주로 공유 자원에 대한 동시 접근, 경쟁 조건, 데드락 등과 관련이 있습니다. 1. 공유 자원에 대한 동시 접근 : 여러 스레드가 동시에 같은 자원(변수, 객체, 데이터)에 접…"
 media_subpath: /assets/img/posts/java-concurrency-issues/
 ---
 

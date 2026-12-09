@@ -3,7 +3,6 @@ title: "Stream"
 date: 2023-12-12 18:03:53 +0900
 categories: [Java, Stream & 함수형]
 tags: ["java", "java 8"]
-description: "Stream API는 객체지향과 함께 사용하면 좋습니다. 대표적으로 for, if -\\ stream으로 사용할 수 있습니다. 대표적인 stream api를 알아보겠습니다. ( 자세한 stream api 는 별도의 카테코리를 만들어 진행하겠습니다 ) Stream API…"
 media_subpath: /assets/img/posts/java-stream/
 ---
 

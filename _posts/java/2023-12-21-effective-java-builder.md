@@ -3,7 +3,6 @@ title: "생성자에 매개변수가 많다면 빌더를 고려하라"
 date: 2023-12-21 18:48:17 +0900
 categories: [Java, Effective Java]
 tags: ["effective java", "java", "java builder", "javabeans 패턴", "빌더패턴", "점층적생성자구조"]
-description: "정적 팩터리와 생성자에는 똑같은 제약이 하나 있습니다. 선택적 매개변수가 많을 때 적절히 대응하기가 어렵다는 점입니다. 빌더패턴을 설명하기 이전에 점층적 생성자 패턴(telescoping constructor pattern)에 대해 알아 보겠습니다. 점층적 생성자 패턴…"
 ---
 
 정적 팩터리와 생성자에는 똑같은 제약이 하나 있습니다. 선택적 매개변수가 많을 때 적절히 대응하기가 어렵다는 점입니다.

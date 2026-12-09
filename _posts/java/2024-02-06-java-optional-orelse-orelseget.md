@@ -3,7 +3,6 @@ title: "Optional<T>"
 date: 2024-02-06 14:50:39 +0900
 categories: [Java, Stream & 함수형]
 tags: ["java", "optional", "orelse", "orelseget"]
-description: "자바의 Optional\\<T\\ 클래스는 Java8 부터 도입되어, \"null\"이 될 수 있는 객체를 감싸는 래퍼(wrapper) 클래스 입니다. Optional을 사용하면 NullPointException이 발생할 수 있는 상황을 명시적으로 회피하고, 코드의 가독성을…"
 ---
 
 자바의 Optional\<T\> 클래스는 Java8 부터 도입되어, "null"이 될 수 있는 객체를 감싸는 래퍼(wrapper) 클래스 입니다. Optional을 사용하면 NullPointException이 발생할 수 있는 상황을 명시적으로 회피하고, 코드의 가독성을 높일 수 있습니다. Optional은 값이 있거나 없을 수 있는 값을 나타내며, 값이 없는 경우를 더 안전하게 처리할 수 잇는 다양한 메서드를 제공합니다.

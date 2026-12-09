@@ -3,7 +3,6 @@ title: "Redis 소개와 특징"
 date: 2023-12-11 22:50:52 +0900
 categories: [데이터베이스, Redis]
 tags: ["redis"]
-description: "2009년 살바토레 산필리포 가 개발 하였으며 오픈소스와 이후 기술적으로 대중적으로 인기를 얻었습니다. Rdis는 인메모리 구조 저장소로, 데이터베이스, 캐시 및 메시지 브로커로 사용될 수 있습니다. - Remote Dictionary Server - Storage :…"
 media_subpath: /assets/img/posts/redis-introduction/
 ---
 

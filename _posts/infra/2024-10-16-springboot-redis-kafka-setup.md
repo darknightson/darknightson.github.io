@@ -3,7 +3,6 @@ title: "Springboot + Redis + Kafka 설치부터 설정, 실행 과정"
 date: 2024-10-16 16:03:15 +0900
 categories: [인프라, Kafka]
 tags: ["kafka", "redis", "spring boot"]
-description: "최근 수정이 적고 반복적으로 질의 되는 DB 데이터를 Cache할 일이 생겼습니다. 어떤 방식으로 할까 고민하다. 최근 많이 사용되는 Redis Cache, Kafka 방식을 선택하였고 그 과정을 간단하게 기록으로 남깁니다. 애플리케이션이 A, B 두개가 있다고 가정하…"
 ---
 
 최근 수정이 적고 반복적으로 질의 되는 DB 데이터를 Cache할 일이 생겼습니다. 어떤 방식으로 할까 고민하다. 최근 많이 사용되는 Redis Cache, Kafka 방식을 선택하였고 그 과정을 간단하게 기록으로 남깁니다.

@@ -3,7 +3,6 @@ title: "SOLID"
 date: 2023-12-12 17:45:23 +0900
 categories: [아키텍처, 객체지향 설계]
 tags: ["dip", "isp", "java", "lsp", "ocp", "srp"]
-description: "SRP 단일 책임 원칙 (Single Responsibility Principle)의 약자로, SOLID 원칙 중 하나입니다. 이 원칙은 클래스가 단 하나의 이유만으로 변경이 되어야 한다는 원칙을 의미합니다. 여기서 단 하나의 책임 이 말이 추상적이여서 아래 내용을 통…"
 media_subpath: /assets/img/posts/solid-principles/
 ---
 

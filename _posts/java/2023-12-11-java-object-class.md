@@ -3,7 +3,6 @@ title: "Object Class"
 date: 2023-12-11 23:10:38 +0900
 categories: [Java, Java 기초]
 tags: ["java"]
-description: "자바의 Object 클래스의 equals()와 hashCode() 메서드는 매우 중요한 메서드로, 객체의 동일성과 동등성을 다룰 때 주로 사용됩니다. 목적: 객체의 동등성(equality)을 확인합니다. Object 클래스에서 기본으로 제공되는 equals() 메서드는…"
 ---
 
 자바의 Object 클래스의 equals()와 hashCode() 메서드는 매우 중요한 메서드로, 객체의 동일성과 동등성을 다룰 때 주로 사용됩니다.

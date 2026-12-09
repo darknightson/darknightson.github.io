@@ -3,7 +3,6 @@ title: "static"
 date: 2023-12-13 23:24:27 +0900
 categories: [Java, Java 기초]
 tags: ["java", "static 메서드", "static 변수"]
-description: "자바에서 static 키워드는 주로 변수와 메서드에 사용되며, jvm 메서드 영역에서 관리되므로 jvm 로딩시 메모리에 저장 되게 됩니다. 이는 static 변수나 메서드가 특정 인스턴스에 속하는 것이 아니라 클래스 정의와 함께 존재한다는 의미 입니다. - static…"
 media_subpath: /assets/img/posts/java-static/
 ---
 

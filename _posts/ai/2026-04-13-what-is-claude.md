@@ -4,7 +4,6 @@ date: 2026-04-13 13:09:19 +0900
 last_modified_at: 2026-04-13 13:20:43 +0900
 categories: [AI, Claude]
 tags: ["ai 도구", "claude", "claude code", "claude cowork", "claude 언제 사용?"]
-description: "Claude는 AI 안전 연구 회사 Anthropic이 만든 대화형 AI 어시스턴트입니다. 단순히 질문에 답하는 것을 넘어, 글쓰기·코딩·프로젝트 협업까지 폭넓게 도와주는 AI 플랫폼으로 설계되었습니다. 이 글을 끝까지 읽으면 Claude의 세 가지 핵심 영역(채팅·C…"
 media_subpath: /assets/img/posts/what-is-claude/
 ---
 

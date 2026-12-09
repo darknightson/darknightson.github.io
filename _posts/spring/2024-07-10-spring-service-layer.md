@@ -4,7 +4,6 @@ date: 2024-07-10 15:22:59 +0900
 last_modified_at: 2024-07-10 17:47:18 +0900
 categories: [Spring, Spring 기본]
 tags: ["@service", "spring service"]
-description: "서비스는 도메인 객체나 도메인 서비스라고 불리는 도메인에 일을 위임하는 공간이어야 한다. - 리포지터리에서 도메일 객체를 불러온다. - 도메일 객체이 일을 시킨다. - 리포지터리에 도메일 객체를 저장한다. - 컨트롤러에 응답한다. 예를들어, 물건을 파는 사이트를 상상해…"
 media_subpath: /assets/img/posts/spring-service-layer/
 ---
 

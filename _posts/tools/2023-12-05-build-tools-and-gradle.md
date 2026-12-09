@@ -4,7 +4,6 @@ date: 2023-12-05 23:58:35 +0900
 last_modified_at: 2023-12-06 15:48:42 +0900
 categories: [개발 도구, Gradle]
 tags: ["build tool", "gradle", "빌드 도구"]
-description: "지금까지 빌드 툴을 사용하면서도 그 내용은 크게 신경 쓰지 않았다. 그래서 빌드란 무엇이고 각각의 특징을 정리하고자 한다. 그레이들이란 오픈소스 빌드 자동화 도구로 주로 Java, C/C+ 개발에 널리 사용된다. 빌드 도구에는 ant, maven, gradle 등이 있…"
 media_subpath: /assets/img/posts/build-tools-and-gradle/
 ---
 

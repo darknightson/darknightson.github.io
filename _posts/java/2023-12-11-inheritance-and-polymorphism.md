@@ -4,7 +4,6 @@ date: 2023-12-11 23:04:32 +0900
 last_modified_at: 2023-12-18 23:28:51 +0900
 categories: [Java, Java 기초]
 tags: ["java", "상속"]
-description: "상속(Inheritance) : 한 클래스가 다른 클래스의 속성을 가져와 확정하거나 수정하는 메커니즘 입니다. - 자바는 다중 상속을 지원하지 않습니다. 그래서 extends 대상은 하나만 선택할 수 있습니다. 물론 부모가 상위 부모를 가지는 것은 괜찮습니다. - 만약…"
 media_subpath: /assets/img/posts/inheritance-and-polymorphism/
 ---
 

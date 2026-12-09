@@ -4,7 +4,6 @@ date: 2024-03-07 17:44:29 +0900
 last_modified_at: 2024-03-20 17:25:08 +0900
 categories: [Spring, JPA]
 tags: ["java", "jpa", "jpa 조회", "spring data jpa"]
-description: "JPA를 활용한 쿼리 방식 선택은 성능 최적화와 개발 효율성을 고려하여 결정되어야 합니다. 아래는 JPA 쿼리 방식 선택 시 권장하는 순서 입니다. 먼저 예시를 위해 Member, Team 엔티티를 만들겠습니다. 만약 entity를 그대로 노출하게 되면 아래와 같은 문…"
 media_subpath: /assets/img/posts/jpa-fetch-strategy/
 ---
 

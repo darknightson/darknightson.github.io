@@ -4,7 +4,6 @@ date: 2023-10-07 18:14:11 +0900
 last_modified_at: 2023-10-07 19:52:47 +0900
 categories: [독서]
 tags: ["독서"]
-description: "고대 바빌론의 부자들로부터 전해진 경제적 지혜에 대한 이야기 입니다. 이 책은 유효한 재무 관리와 투자 전략 원칙을 알려주는데요. 이 책에서 주요하게 다루는 교훈 5가지를 얘기 할까 합니다. 1. 자신의 수입중 일부를 저축하라 수입의 10%는 반드시 저축하라고 합니다.…"
 media_subpath: /assets/img/posts/the-richest-man-in-babylon/
 ---
 

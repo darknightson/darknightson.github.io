@@ -3,7 +3,6 @@ title: "private 생성자나 열거타입으로 싱글턴임을 보증하라"
 date: 2024-01-03 12:43:46 +0900
 categories: [Java, Effective Java]
 tags: ["effective java", "싱글톤패턴"]
-description: "Effective 자바에서 해당 아이템은 싱글턴 디자인 패턴을 구현하는 방법에 관한 것 입니다. 아래에서 싱글턴 패턴을 구현하는 방법을 알아보겠습니다. 이 방법은 싱글턴 인스턴스를 public static final 필드로 직접 제공합니다. 하지만 이 방법은 대체로 사…"
 ---
 
 Effective 자바에서 해당 아이템은 싱글턴 디자인 패턴을 구현하는 방법에 관한 것 입니다. 아래에서 싱글턴 패턴을 구현하는 방법을 알아보겠습니다.

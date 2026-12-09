@@ -4,7 +4,6 @@ date: 2024-03-14 18:45:38 +0900
 last_modified_at: 2024-03-14 19:08:51 +0900
 categories: [Spring, QueryDSL]
 tags: ["querydsl"]
-description: "SpringBoot 3.x 프로젝트에서 QueryDsl 설정 방법을 설명합니다. 또는 IntelliJ를 사용중이라면, 우측 gralde \\ Tasks \\ other \\ compileJava 를 클릭 하시면됩니다. 위 방법으로 설정한 디렉토리에 아래와 같이 생성이 됩니다…"
 media_subpath: /assets/img/posts/querydsl-setup-springboot3/
 ---
 

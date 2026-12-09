@@ -3,7 +3,6 @@ title: "o.apache.kafka.clients.NetworkClient-1145 - [Consumer clientId=consumer-
 date: 2024-10-16 16:09:44 +0900
 categories: [트러블슈팅]
 tags: ["카프카 토픽 등록"]
-description: "springboot 카프카 적용시 아래와 같은 에러를 만났다. o.apache.kafka.clients.NetworkClient-1145 - \\[Consumer clientId=consumer-comnKeywordGroup-1, groupId=comnKeywordGro…"
 ---
 
 springboot 카프카 적용시 아래와 같은 에러를 만났다.

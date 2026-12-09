@@ -3,7 +3,6 @@ title: "JPA 조인&서브쿼리"
 date: 2024-03-12 19:03:15 +0900
 categories: [Spring, JPA]
 tags: ["jpa 서브쿼리", "jpa 세타조인", "jpa 외부조인", "jpa 이너조인", "jpql join"]
-description: "JPA에서 조인은 SQL 조인과 개념이 유사하며, 여러 테이블의 데이터를 결합하여 정보를 조회하는 방법입니다. 크게 내부 조인(Inner Join), 외부 조인(Inner Join), 세타 조인(Theta Join)을 사용할 수 있습니다. 이들 각각에 대해서 Membe…"
 ---
 
 ## 조인

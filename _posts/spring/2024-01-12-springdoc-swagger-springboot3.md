@@ -3,7 +3,6 @@ title: "Springboot3.x 버전에서의 Springdoc 라이브러리를 통한 Swagge
 date: 2024-01-12 18:40:09 +0900
 categories: [Spring, Spring Boot]
 tags: ["java", "springdoc swagger", "swagger"]
-description: "Springdoc는 Springboot 프로젝트를 사용하여 API 문서를 자동으로 생성하는 Java 라이브러리 입니다. 이 라이브러리는 실행 시간에 어플리케이션을 검사하여 Spring 구성, 클래스 구조 및 다양한 주석을 기반으로 API를 만듭니다. Swagger UI…"
 media_subpath: /assets/img/posts/springdoc-swagger-springboot3/
 ---
 

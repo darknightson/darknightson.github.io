@@ -4,7 +4,6 @@ date: 2024-04-04 18:13:14 +0900
 last_modified_at: 2024-04-04 18:24:48 +0900
 categories: [Java, Java 기초]
 tags: ["java 기초"]
-description: "자바에서 문자열을 다루는 String 클래스는 자주 사용되는 중요한 클래스입니다. 이번 포스트에서는 String 클래스의 기본 개념, 불변성(immutability) 그리고 객체 생성 방식에 대해서 살펴 보겠습니다. 참고로 String 클래스의 비교는 equals입니다…"
 ---
 
 자바에서 문자열을 다루는 String 클래스는 자주 사용되는 중요한 클래스입니다. 이번 포스트에서는 String 클래스의 기본 개념, 불변성(immutability) 그리고 객체 생성 방식에 대해서 살펴 보겠습니다. 참고로 String 클래스의 비교는 equals입니다.

@@ -4,7 +4,6 @@ date: 2024-01-11 17:40:43 +0900
 last_modified_at: 2024-01-11 18:55:43 +0900
 categories: [Java, Effective Java]
 tags: ["effective java", "java"]
-description: "이펙티브 자바의 해당 item은 성능 최적화와 메모리 관리를 강조합니다. 이 원칙은 불필요한 객체 생성을 피함으로써 시스템의 메모리 사용과 성능을 개선하는데 중점을 둡니다. - 불필요한 객체 생성의 문제 : 매번 필요할 때마다 새로운 객체를 생성하는 것은 메모리 사용을…"
 media_subpath: /assets/img/posts/effective-java-avoid-unnecessary-objects/
 ---
 

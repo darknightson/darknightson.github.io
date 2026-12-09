@@ -4,7 +4,6 @@ date: 2024-03-27 11:40:41 +0900
 last_modified_at: 2024-03-27 23:12:32 +0900
 categories: [Spring, QueryDSL]
 tags: ["expressions", "querydsl 함수 사용"]
-description: "Expressions 클래스는 SQL 함수의 다양한 표현식을 Java 코드로 직접 사용할 수 있으며, JPA와 같이 Dialect(방언)에 등록된 내용만 호출할 수 있습니다. QueryDsl의 Expressions 클래스에서 자주 사용되는 다양한 함수의 사용 예시를 소…"
 ---
 
 Expressions 클래스는 SQL 함수의 다양한 표현식을 Java 코드로 직접 사용할 수 있으며, JPA와 같이 Dialect(방언)에 등록된 내용만 호출할 수 있습니다. QueryDsl의 Expressions 클래스에서 자주 사용되는 다양한 함수의 사용 예시를 소개합니다.

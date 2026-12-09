@@ -4,7 +4,6 @@ date: 2023-12-20 18:34:53 +0900
 last_modified_at: 2024-04-17 14:43:02 +0900
 categories: [Java, Effective Java]
 tags: ["effective java", "java", "static factory method", "팩토리메서드"]
-description: "이펙티브 자바(Effective Java) 에서 언급하는 정적 팩토리 메서드 (static factory method)는 객체 생성을 위한 디자인 패턴의 일종 입니다. 이 방법은 생성자 대신 클래스 내부에 정적 메서드를 사용하여 객체를 반환합니다. 1. 명시적 이름 사…"
 ---
 
 이펙티브 자바(Effective Java) 에서 언급하는 정적 팩토리 메서드 (static factory method)는 객체 생성을 위한 디자인 패턴의 일종 입니다. 이 방법은 생성자 대신 클래스 내부에 정적 메서드를 사용하여 객체를 반환합니다.

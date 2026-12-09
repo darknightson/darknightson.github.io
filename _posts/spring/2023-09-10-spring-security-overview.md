@@ -4,7 +4,6 @@ date: 2023-09-10 01:08:09 +0900
 last_modified_at: 2023-10-07 18:03:08 +0900
 categories: [Spring, Spring Security]
 tags: ["spring security"]
-description: "Spring Security는 Java 기반의 웹 애플리케이션에서 보안 기능을 제공하는 Spring 프로젝트의 하나입니다. 이 프레임워크는 인증(Authentication) 및 권한 부여(Authorization)와 같은 주요 보안 기능을 제공하며, 다양한 보안 기준을…"
 ---
 
 ## Spring Security 개요
