@@ -2,7 +2,7 @@
 title: "Google Computer Engine Fundamentals"
 date: 2024-11-20 18:03:26 +0900
 last_modified_at: 2024-11-22 17:43:39 +0900
-categories: [클라우드, GCP]
+categories: [GCP, Compute Engine]
 tags: ["gcp computer engine", "gcp vm 인스턴스 생성", "gcp 기초"]
 media_subpath: /assets/img/posts/gcp-compute-engine-fundamentals/
 ---
