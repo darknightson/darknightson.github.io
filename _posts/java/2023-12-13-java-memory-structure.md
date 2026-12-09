@@ -126,4 +126,4 @@ class Person {
 
 <https://thinkground.studio/2020/09/24/%EC%9E%90%EB%B0%94-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EA%B5%AC%EC%A1%B0-java-memory-structure/>
 
-<http://www.soen.kr/book/java/book/72.htm>
+`http://www.soen.kr/book/java/book/72.htm`
