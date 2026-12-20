@@ -1,135 +1,24 @@
 ---
-title: "[GCP GKE 2] Kubernetes 배포와 네트워크 — ReplicaSet·Deployment·Service"
-date: 2026-12-20 11:35:00 +0900
+title: "[GCP GKE 03] Kubernetes 네트워크"
+date: 2026-12-20 11:08:00 +0900
 categories: [GCP, GKE]
-tags: ["gcp", "gke", "kubernetes", "service", "ingress", "neg", "load balancer", "ace"]
-media_subpath: /assets/img/posts/gcp-gke-deployment-and-service/
+tags: ["gcp", "gke", "kubernetes", "service", "ingress", "neg", "load balancer"]
 ---
 
-> GCP GKE 노트 2편. 애플리케이션이 GKE에 배포된 뒤 사용자 요청을 받기까지의 흐름을 따라간다.
-{: .prompt-info }
-
-## 1. 전체 구조
-
-먼저 전체 그림부터 보자.
-
-![사용자 요청이 Service를 거쳐 Deployment(replicas: 3) 아래 ReplicaSet이 유지하는 Pod 1·2·3의 Spring Boot :8080으로 전달되는 논리 구조](M84-20261218T061828.png)
-
-이번 글에서 다루는 구성 요소는 네 가지다.
-
-| 구성 요소 | 역할 |
-|---|---|
-| Pod | 실제 컨테이너 실행 단위 |
-| ReplicaSet | 지정한 수의 Pod 유지 |
-| Deployment | ReplicaSet을 관리하며 배포·업데이트 수행 |
-| Service | Pod들을 묶어 안정적인 네트워크 접근 제공 |
-
-Deployment를 만들면 Kubernetes가 ReplicaSet을 자동으로 만들고, ReplicaSet이 Pod를 관리한다.
-아래에서 Pod부터 하나씩 올라가 보자.
-
-## 2. Pod — 애플리케이션이 실제로 실행되는 곳
-
-Java 프로젝트가 Pod 안에서 실행되기까지는 다음 순서를 거친다.
-
-```text
-Spring Boot 프로젝트
-  ↓
-Gradle / Maven Build
-  ↓
-board.jar
-  ↓
-Docker Image 생성
-  ↓
-Artifact Registry Push
-  ↓
-GKE Pod
-  └── Container
-       └── java -jar board.jar
-```
-
-Pod는 컨테이너를 하나 이상 실행하는 Kubernetes의 최소 배포 단위다.
-Pod 하나에서 애플리케이션 컨테이너가 8080 포트로 떠 있다면 대략 이런 모습이다.
-
-```text
-Pod: board-api-abc123
- ├── IP: 10.20.1.5
- └── Container
-      └── Spring Boot :8080
-```
-
-Pod에도 IP가 붙지만, Pod가 삭제되고 다시 만들어지면 IP가 바뀔 수 있다.
-그래서 다른 서비스가 Pod IP를 저장해 두고 직접 호출하는 방식은 적절하지 않다. 이 문제를 풀어 주는 것이 뒤에서 볼 Service다.
-
-## 3. ReplicaSet — Pod 개수를 유지한다
-
-애플리케이션을 항상 3개 띄워 두고 싶다면 `replicas: 3`이라고 원하는 상태를 선언한다.
-그러면 ReplicaSet이 Pod 수를 3개로 맞추려고 한다.
-
-![원하는 상태가 Pod 3개인데 Pod 2가 삭제되자 ReplicaSet이 새로운 Pod 2를 생성](M84-20261218T062527.png)
-
-다만 Pod를 만들려고 시도하는 것과 Pod가 실제로 정상 실행되는 것은 다른 문제다.
-Node에 자원이 부족하거나 컨테이너 이미지 경로가 잘못되어 있으면 Pod가 뜨지 못할 수도 있다.
-
-### 3.1 ReplicaSet과 Deployment의 차이
-
-| ReplicaSet | Deployment |
-|---|---|
-| Pod 개수 유지 | ReplicaSet 관리 |
-| 원하는 Replica 수 관리 | 버전 업데이트·롤백 지원 |
-| 직접 생성할 수도 있음 | 일반적인 애플리케이션 배포에 권장 |
-
-ReplicaSet을 직접 만들 일은 거의 없다. Deployment를 작성하면 ReplicaSet과 Pod는 Kubernetes가 알아서 관리한다.
-
-## 4. Deployment — 애플리케이션 배포를 관리한다
-
-YAML은 Kubernetes에게 원하는 상태를 알려 주는 설정 파일이다. 1편에서 본 `deployment.yml`을 주석과 함께 다시 보자.
-
-```yaml
-apiVersion: apps/v1
-kind: Deployment            # Deployment 리소스 생성
-metadata:
-  name: board-api           # Deployment 이름
-spec:
-  replicas: 3               # Pod 3개 유지
-  selector:
-    matchLabels:            # 관리할 Pod를 식별하는 기준
-      app: board-api
-  template:                 # Pod 생성 설계도
-    metadata:
-      labels:
-        app: board-api
-    spec:
-      containers:
-        - name: board-api
-          image: us-central1-docker.pkg.dev/PROJECT_ID/REPO/board-api:v1   # 사용할 컨테이너 이미지
-          ports:
-            - containerPort: 8080   # 컨테이너가 사용하는 포트
-```
-
-여기서 꼭 짚을 부분은 `selector`와 `labels`가 서로 맞아야 한다는 점이다.
-`selector`가 `app: board-api`를 찾도록 되어 있다면 Pod 템플릿에도 같은 Label이 붙어 있어야 Deployment가 그 Pod를 자기 것으로 인식한다.
-
-### 4.1 v2를 배포하면 어떻게 될까?
-
-`image: .../board-api:v1`을 `image: .../board-api:v2`로 바꿔 적용하면, Deployment는 새 ReplicaSet을 만들고 Pod를 조금씩 새 버전으로 교체한다.
-이것이 Rolling Update다.
-
-Compute Engine에서 본 MIG Rolling Update와 흐름은 비슷하다. 다만 교체 대상이 VM이 아니라 Pod라는 점이 다르다.
-
-## 5. Service — Pod에 접근하는 방법
+## 1. Service — Pod에 접근하는 방법
 
 Pod는 언제든 삭제되거나 교체될 수 있으니 IP가 그대로 유지된다는 보장이 없다.
 Service는 이런 Pod들을 Label로 골라 묶고, 바뀌지 않는 접근 지점을 제공하는 리소스다.
 
-본격적으로 들어가기 전에 실무 구성도를 한 장 보고 가자. 이 글의 나머지는 이 그림의 각 부분을 하나씩 따라가는 내용이다.
+본격적으로 들어가기 전에 실무 구성도를 한 장 보고 가자. 이 장의 나머지는 이 그림의 각 부분을 하나씩 따라가는 내용이다.
 
-![GKE 서비스 구성도(실무 기준): 사내 시스템 → 사내 DNS → 내부 HTTPS L7 LB(gce-internal Ingress) → NEG → ClusterIP Service → Deployment의 Pod, 그리고 BackendConfig·HPA·Node Pool과 Service 타입 요약](M84-20261220T023032.jpg)
+![GKE 서비스 구성도(실무 기준): 사내 시스템 → 사내 DNS → 내부 HTTPS L7 LB(gce-internal Ingress) → NEG → ClusterIP Service → Deployment의 Pod, 그리고 BackendConfig·HPA·Node Pool과 Service 타입 요약](/assets/img/posts/gcp-gke-deployment-and-service/M84-20261220T023032.jpg)
 
 Service의 기본 동작은 단순하다. Label Selector로 Pod를 찾아 연결하고, 일반적으로 준비 상태(Ready)인 Pod에만 트래픽을 보낸다.
 
-![Service board-api가 변하지 않는 서비스 이름과 ClusterIP를 제공하고, app=board-api Label을 가진 Pod 1·2·3과 연결](M84-20261218T063554.png)
+![Service board-api가 변하지 않는 서비스 이름과 ClusterIP를 제공하고, app=board-api Label을 가진 Pod 1·2·3과 연결](/assets/img/posts/gcp-gke-deployment-and-service/M84-20261218T063554.png)
 
-### 5.1 Service가 필요한 이유
+### 1.1 Service가 필요한 이유
 
 Pod는 재시작, 장애, 배포 등으로 IP가 계속 바뀐다. Service가 있으면 Pod IP가 바뀌어도 같은 주소로 접근할 수 있다.
 Service는 `selector`로 대상 Pod를 고르고, 여러 Pod로 트래픽을 나눠 보낸다. 그리고 Service 타입에 따라 클러스터 내부에서만 접근할지, 외부에서도 접근할지가 정해진다.
@@ -147,7 +36,7 @@ Service (고정된 접근 주소)
 
 Deployment가 Pod를 만들고 유지한다면, Service는 그 Pod까지 가는 네트워크 경로를 만든다고 보면 된다.
 
-### 5.2 Service 타입 세 가지
+### 1.2 Service 타입 세 가지
 
 | 유형 | 접근 범위 | 사용 목적 |
 |---|---|---|
@@ -155,7 +44,7 @@ Deployment가 Pod를 만들고 유지한다면, Service는 그 Pod까지 가는 
 | NodePort | Node IP + 지정 포트 | 노드 포트를 통한 접근 |
 | LoadBalancer | 클라우드 LB를 통해 접근 | 외부 또는 내부 LB 구성 |
 
-## 6. ClusterIP
+## 2. ClusterIP
 
 ClusterIP는 클러스터 내부에서 Pod끼리 통신할 때 쓰는 기본 Service 타입이다.
 
@@ -203,9 +92,9 @@ board-api Pod:8092
 ```
 
 > Namespace는 리소스 이름을 구분하는 논리적인 공간일 뿐, 기본적으로 통신을 막아 주지 않는다. Pod 간 접근을 제한하려면 NetworkPolicy 같은 별도 정책이 필요하다.
-{: .prompt-warning }
+{: .prompt-tip }
 
-## 7. LoadBalancer
+## 3. LoadBalancer
 
 LoadBalancer 타입은 클라우드 로드밸런서를 만들어서 Service를 외부나 내부 네트워크에 노출한다.
 GKE에서 `type: LoadBalancer`를 쓰면 보통 L4 Network Load Balancer가 생긴다.
@@ -247,7 +136,7 @@ board-api Pod:8092
 HTTP Host나 경로를 볼 필요 없는 TCP/UDP 서비스, 애플리케이션이 TLS를 직접 처리하는 구성 같은 경우에 어울린다.
 참고로 로드밸런서를 쓰려고 꼭 LoadBalancer Service를 만들어야 하는 것은 아니다. Ingress나 Gateway를 이용하면 L7 로드밸런서를 따로 구성할 수 있다.
 
-## 8. NodePort
+## 4. NodePort
 
 NodePort는 GKE Node(VM)의 IP와 지정한 포트로 Pod에 접근하게 해 주는 타입이다.
 클러스터의 모든 Node에 같은 포트가 열리고, 포트 범위는 기본적으로 `30000~32767`이다.
@@ -276,12 +165,12 @@ board-api Pod:8092
 Node IP까지 가는 네트워크 경로와 방화벽 허용이 따로 필요하다.
 요즘 GKE에서는 LB가 Pod를 직접 백엔드로 붙이는 NEG와 Ingress를 많이 쓰기 때문에 NodePort를 직접 쓸 일은 드물다.
 
-## 9. 실무에서 많이 쓰는 GKE 서비스 구성
+## 5. 실무에서 많이 쓰는 GKE 서비스 구성
 
 Spring Boot처럼 HTTP/HTTPS API를 운영한다면, 앞에서 본 구성도처럼 Ingress(L7 LB) + NEG + ClusterIP Service 조합을 기본으로 생각해 볼 수 있다.
 이때 NEG(Network Endpoint Group)는 Pod의 `IP:Port`를 LB 백엔드로 직접 등록해 주는 역할을 한다. 그래서 트래픽이 Node를 한 번 더 거치지 않고 LB에서 Pod로 바로 간다(Container-native Load Balancing).
 
-### 9.1 사내망 전용 서비스
+### 5.1 사내망 전용 서비스
 
 사내에서만 쓰는 API라면 ClusterIP Service에 Internal Ingress(`gce-internal`)와 NEG를 붙인다.
 
@@ -307,7 +196,7 @@ Spring Boot Pod
 
 물론 사내망에서 접근하려면 GCP VPC와 사내망 사이의 네트워크 경로, 라우팅, 접근 제어가 먼저 갖춰져 있어야 한다.
 
-### 9.2 인터넷에 공개하는 서비스
+### 5.2 인터넷에 공개하는 서비스
 
 외부에 여는 서비스라면 External Ingress(`gce`)를 쓰고, 그 앞단에 Cloud Armor를 붙이는 구성을 많이 쓴다.
 
@@ -330,7 +219,7 @@ Spring Boot Pod
 외부 서비스는 신경 쓸 것이 더 많다. HTTPS 인증서 관리, Cloud Armor를 통한 WAF와 접근 제어, 애플리케이션 인증·인가, 관리용 URL 보호, 로깅·모니터링, 필요하면 Rate Limiting까지 챙겨야 한다.
 Cloud Armor가 기술적으로 필수는 아니지만, 인터넷에 공개하는 서비스라면 적용하는 편이 좋다.
 
-### 9.3 L4와 L7, 무엇을 고를까
+### 5.3 L4와 L7, 무엇을 고를까
 
 | 구분 | L4 (Service LoadBalancer) | L7 (Ingress / Gateway) |
 |---|---|---|
@@ -344,7 +233,7 @@ Cloud Armor가 기술적으로 필수는 아니지만, 인터넷에 공개하는
 
 HTTP/HTTPS API라면 L7을 먼저 검토하고, TCP/UDP 중심 서비스라면 L4를 검토하면 된다.
 
-## 10. 예시로 보는 사내 API 구성
+## 6. 예시로 보는 사내 API 구성
 
 마지막으로 지금까지 나온 내용을 사내망 전용 API 하나에 대입해 보자. 이름과 IP는 모두 예시 값이다.
 
@@ -392,5 +281,13 @@ NEG를 쓰는 외부 경로에서는 실제 데이터 트래픽이 Service의 Cl
 
 ### GCP GKE 시리즈
 
-1. [GKE와 Kubernetes 시작 — 핵심 구조와 Deployment](/posts/gcp-gke-kubernetes-basics/)
-2. **Kubernetes 배포와 네트워크 — ReplicaSet·Deployment·Service** ← 지금 글
+1. [GKE 구조와 클러스터 구성](/posts/gcp-gke-kubernetes-basics/)
+2. [Kubernetes 배포](/posts/gcp-gke-deployment/)
+3. [Kubernetes 네트워크](/posts/gcp-gke-network/)
+4. [무중단 배포](/posts/gcp-gke-zero-downtime-deploy/)
+5. [자원과 자동 확장](/posts/gcp-gke-resources-autoscaling/)
+6. [설정과 인증](/posts/gcp-gke-config-and-auth/)
+7. [보안과 접근 제어](/posts/gcp-gke-security/)
+8. [장애 대응 및 운영](/posts/gcp-gke-operations/)
+9. [배치와 스토리지](/posts/gcp-gke-batch-and-storage/)
+10. [Terraform + GKE 실무 프로젝트](/posts/gcp-gke-terraform-project/)
